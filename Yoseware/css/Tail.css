@@ -1,9 +1,13 @@
 /* Base */
 html {
+    min-height: 100%;
     scroll-behavior: smooth;
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: #0E1116;
     color: #ffffff;
     margin: 0;
@@ -12,6 +16,10 @@ body {
     font-optical-sizing: auto;
     font-style: normal;
     font-size: 19px;
+}
+
+main {
+    flex: 1;
 }
 
 /* Header and navigation */
@@ -115,9 +123,9 @@ nav button i {
 }
 
 .membersMosaic img {
-    width: 250px;
+    width: 350px;
     height: 350px;
-    max-width: 250px;
+    max-width: 350px;
     max-height: 350px;
 }
 
