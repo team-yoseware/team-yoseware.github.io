@@ -1,84 +1,87 @@
-# Members data
+# Dados dos membros
 
-`members.json` controls the Members, Recents and Projects sections of `html/TailM.html`.
-`js/members.js` reads it and fills the page. Add a member by adding one line; no HTML changes needed.
+O `members.json` controla as seções Members, Recents e Projects do `html/TailM.html`.
+O `js/members.js` lê esse arquivo e preenche a página. Para adicionar um membro, basta
+adicionar uma linha no JSON; não precisa mexer no HTML.
 
-> The page uses `fetch`, so it must be served over HTTP (GitHub Pages, or
-> `python3 -m http.server` inside `Yoseware/`). Opening the file directly will not work.
+> A página usa `fetch`, então precisa ser aberta por um servidor HTTP (GitHub Pages, ou
+> `python3 -m http.server` dentro de `Yoseware/`). Abrir o arquivo direto no navegador não funciona.
 
-## Member fields
+## Campos de cada membro
 
-| Field | Meaning |
+| Campo | Significado |
 |---|---|
-| `name` | Display name (used as image alt text). |
-| `github` | GitHub username. Source of the photo and projects. |
-| `avatar` | Optional plan A override: full URL, or `"provider:user"` (e.g. `"instagram:user"`, via unavatar.io). Default is the GitHub photo. |
-| `photo` | Plan B: local file used if the online photo fails (see "Photos"). |
-| `repos` | Pinned repo names, shown in this order. Ignores all filters below. |
-| `exclude` | Repo names to hide. |
-| `projects` | Max repos shown for this member. |
-| `hidden` | `true` removes the member from the site. |
+| `name` | Nome de exibição (usado como texto alternativo da imagem). |
+| `github` | Usuário do GitHub. É a fonte da foto e dos projetos. |
+| `avatar` | Opcional. Troca o plano A da foto: URL completa ou `"rede:usuario"` (ex.: `"instagram:usuario"`, via unavatar.io). O padrão é a foto do GitHub. |
+| `photo` | Plano B: arquivo local usado se a foto online falhar (veja "Fotos"). |
+| `repos` | Nomes de repositórios fixados, mostrados nessa ordem. Ignora todos os filtros abaixo. |
+| `exclude` | Nomes de repositórios para esconder. |
+| `projects` | Máximo de repositórios mostrados para este membro. |
+| `hidden` | `true` tira o membro do site. |
 
-Global options (top of the file, overridable per member): `projectsPerMember`, `recentCount`,
-`mode` (`"all"` or `"optin"`: only repos with the GitHub topic `yoseware`),
-`includeForks`, `includeArchived`, `includeProfileRepo` (all `false` by default).
+Opções globais (no topo do arquivo, podem ser sobrescritas por membro): `projectsPerMember`,
+`recentCount`, `mode` (`"all"` ou `"optin"`: só repositórios com o topic `yoseware` no GitHub),
+`includeForks`, `includeArchived`, `includeProfileRepo` (todas `false` por padrão).
 
-A repo owner can hide a repo directly on GitHub by adding the topic `yoseware-hide`.
+O dono de um repositório pode escondê-lo direto no GitHub, adicionando o topic `yoseware-hide`.
 
-## Home page
+## Página Home
 
-`html/Tail.html` loads the same script.
+O `html/Tail.html` carrega o mesmo script.
 
-- **Mosaic:** shows the members' photos (same plan A / plan B rules as below). Clicking goes to the Members page.
-- **Collaborative:** projects made together, configured in the `collaborative` block of `members.json`:
+- **Mosaico:** mostra as fotos dos membros (mesmas regras de plano A / plano B). Clicar leva para a página Members.
+- **Collaborative:** projetos feitos em conjunto, configurados no bloco `collaborative` do `members.json`:
 
   ```json
-  "collaborative": { "org": "team-yoseware", "repos": ["owner/repo"], "count": 4 }
+  "collaborative": { "org": "team-yoseware", "repos": ["dono/repo"], "count": 4 }
   ```
 
-  - `org`: GitHub organization. Its public repos are listed, with the same filters as members
-    (`exclude`, `mode`, no forks/archived, topic `yoseware-hide`). The org's profile repo (`.github`
-    style, same name as the org) is hidden.
-  - `repos`: extra repos pinned as `"owner/repo"`. Works even before the organization exists.
-  - `count`: how many to show (default 4).
-  - **While `org` is empty and `repos` is empty, the whole Collaborative section and its menu link
-    stay hidden.** They appear by themselves once something is configured.
+  - `org`: organização do GitHub. Os repositórios públicos dela são listados, com os mesmos filtros
+    dos membros (`exclude`, `mode`, sem forks e arquivados, topic `yoseware-hide`). O repositório de
+    perfil da organização (mesmo nome dela) fica escondido.
+  - `repos`: repositórios extras fixados como `"dono/repo"`. Funciona mesmo antes de a organização existir.
+  - `count`: quantos mostrar (padrão 4).
+  - **Enquanto `org` e `repos` estiverem vazios, a seção Collaborative inteira e o link dela no menu
+    ficam escondidos.** Eles aparecem sozinhos quando algo for configurado.
 
-## Photos: online first, local as plan B
+## Fotos: online primeiro, local como plano B
 
-Order tried for each member:
+Ordem tentada para cada membro:
 
-1. **Plan A, online photo.** GitHub by default (`github.com/<user>.png`, always the current photo),
-   or whatever `avatar` points to (`"instagram:user"`, a URL).
-2. **Plan B, local file.** The path in `photo`, e.g. `"photo": "img/members/breno.jpg"`
-   (relative to `Yoseware/`). Used only if plan A fails to load.
-3. **Last resort.** The neutral placeholder.
+1. **Plano A, foto online.** GitHub por padrão (`github.com/<usuario>.png`, sempre a foto atual),
+   ou o que o `avatar` indicar (`"instagram:usuario"`, uma URL).
+2. **Plano B, arquivo local.** O caminho em `photo`, ex.: `"photo": "img/members/breno.jpg"`
+   (relativo a `Yoseware/`). Usado só se o plano A não carregar.
+3. **Último recurso.** O placeholder neutro.
 
-Why a plan B: photos from social networks are not fully reliable. The GitHub photo changes when the
-person changes it, Instagram/WhatsApp have no public photo URL, and third-party links can expire
-or be blocked. `img/members/placeholder.svg` is a neutral example (used by member 4).
+Por que ter plano B: fotos de redes sociais não são totalmente confiáveis. A foto do GitHub muda
+quando a pessoa troca, Instagram e WhatsApp não têm URL pública de foto, e links de terceiros podem
+expirar ou ser bloqueados. O `img/members/placeholder.svg` é um exemplo neutro (usado pelo membro 4).
 
 ```json
 { "name": "Breno", "github": "brenofsb", "photo": "img/members/breno.jpg" }
 ```
 
-## Members with no projects
+## Membros sem projetos
 
-A member with no visible projects (no repos, only the profile repo, everything excluded, or the
-GitHub request failed) has no block in the Projects section, and their photo in Members is not a
-link. The member still appears in Members. When they get a public repo, it shows up by itself.
+Um membro sem projetos visíveis (sem repositórios, só o repositório de perfil, tudo excluído, ou a
+requisição ao GitHub falhou) não tem bloco na seção Projects, e a foto dele em Members deixa de ser
+link. O membro continua aparecendo em Members. Quando ele criar um repositório público, o bloco
+aparece sozinho.
 
-## Black images
+## Imagens pretas
 
-Black squares come from two places:
+Os quadrados pretos vêm de dois lugares:
 
-1. **Placeholder.** `cdn.awsli.com.br/...jpg` (the temporary image used all over `Tail.html` and
-   `TailM.html`) is itself black. It is also the fallback shown when a real image fails to load
-   or the member has no GitHub account (member 4 right now).
-2. **Rate limit.** Project previews come from `opengraph.githubassets.com`, which returns HTTP 429
-   when requested too often (many reloads). The failed ones fall back to the black placeholder.
-   They come back on their own after a few minutes. The GitHub API (repo list) also allows only
-   60 requests/hour per IP; the list is cached in the browser for 1 hour.
+1. **Placeholder.** A imagem `cdn.awsli.com.br/...jpg` (a imagem temporária usada em todo o
+   `Tail.html` e `TailM.html`) é preta. Ela também é o fallback quando uma imagem real não carrega
+   ou o membro não tem conta no GitHub (hoje, o membro 4).
+2. **Limite de requisições.** Os previews dos projetos vêm do `opengraph.githubassets.com`, que
+   responde HTTP 429 quando é chamado demais (muitos recarregamentos). As que falham caem no
+   placeholder preto e voltam sozinhas depois de alguns minutos. A API do GitHub (lista de
+   repositórios) também permite só 60 requisições por hora por IP; a lista fica em cache no
+   navegador por 1 hora.
 
-Fix for good: replace the placeholder with a neutral image of your own and, for projects that
-matter, use local photos instead of relying on live previews.
+Solução definitiva: trocar o placeholder por uma imagem neutra de vocês e, nos projetos que
+importam, usar fotos locais em vez de depender de previews ao vivo.
