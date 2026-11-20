@@ -1,0 +1,440 @@
+/* Base */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0E1116;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 19px;
+}
+
+/* Header and navigation */
+header {
+    background-color: #7C6CE0;
+    width: 100%;
+    text-align: left;
+}
+
+.titleicon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100px;
+    padding: 5px 2%;
+    box-sizing: border-box;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 2%;
+    box-sizing: border-box;
+    background-color: #42397e;
+    font-size: 17px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav button,
+.cticons button,
+.cticonsM button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+nav button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+nav button i {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+/* Home and members sections */
+.home,
+.members {
+    margin-top: 3%;
+}
+
+.home h2,
+.members h2 {
+    margin-bottom: 1.5%;
+}
+
+.homeMosaic,
+.membersMosaic {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 0 auto 2%;
+    padding: 0 2%;
+    box-sizing: border-box;
+}
+
+.homeMosaic img,
+.membersMosaic img {
+    border-radius: 5px;
+}
+
+.membersMosaic img {
+    width: 250px;
+    height: 350px;
+    max-width: 250px;
+    max-height: 350px;
+}
+
+.membersMosaic a,
+.member-profile-link {
+    display: inline-flex;
+    text-decoration: none;
+}
+
+.membersMosaic a,
+.member-profile-link,
+.member-project {
+    scroll-margin-top: 20px;
+}
+
+.homeMosaic img {
+    width: 200px;
+    height: 200px;
+    max-width: 200px;
+    max-height: 200px;
+}
+
+.paragraphy {
+    margin: -5px 2% 30px;
+    padding: 1%;
+    border-radius: 10px;
+    background-color: #1a1d23;
+}
+
+.paragraphy p {
+    text-align: center;
+}
+
+.paragraphy p a {
+    color: #7C6CE0;
+    text-decoration: none;
+}
+
+/* Gallery sections */
+.collab,
+.projects {
+    padding: 15px;
+    background-color: #1a1d23;
+}
+
+.collab h2,
+.projects h2 {
+    margin-top: 10px;
+}
+
+.gallerycol,
+.galleryproj {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gallerycol img,
+.galleryproj img {
+    border-radius: 5px;
+    margin-bottom: 2%;
+}
+
+.galleryproj img {
+    width: 350px;
+    height: 200px;
+    max-width: 350px;
+    max-height: 200px;
+}
+
+.gallerycol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 180px);
+    gap: 12px;
+    width: min(900px, 90%);
+    margin: 0 auto 2%;
+}
+
+.gallerycol img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: cover;
+}
+
+.gallerycol img:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.gallerycol img:nth-child(2) {
+    grid-column: span 2;
+}
+
+/* Member projects */
+.idmemberproj {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: calc(100% - 4%);
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.member-project {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 220px;
+    padding: 24px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background-color: #7C6CE0;
+}
+
+.member-project > .member-profile-link {
+    flex: 0 0 150px;
+}
+
+.member-project > .member-profile-link img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: min(65%, 650px);
+}
+
+.stack img {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Contact sections */
+.cticons,
+.cticonsM {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cticons button i,
+.cticonsM button i {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.contacts,
+.contactsM {
+    margin-top: 2%;
+}
+
+footer {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #1a1d23;
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: 16px;
+    }
+
+    .titleicon {
+        min-height: 82px;
+    }
+
+    header img {
+        width: 70px;
+        height: 70px;
+    }
+
+    nav {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 2%;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .paragraphy {
+        padding: 16px;
+    }
+
+    .homeMosaic,
+    .membersMosaic,
+    .gallerycol,
+    .galleryproj {
+        gap: 12px;
+    }
+
+    .galleryproj img {
+        width: calc(50% - 12px);
+        height: 140px;
+    }
+
+    .gallerycol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 220px 150px 150px;
+        width: 94%;
+    }
+
+    .gallerycol img:nth-child(1) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .gallerycol img:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .gallerycol img:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .gallerycol img:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .member-project {
+        min-height: 220px;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .member-project > .member-profile-link {
+        flex-basis: 110px;
+    }
+
+    .member-project > .member-profile-link img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .stack {
+        width: 65%;
+        gap: 12px;
+    }
+
+    .stack img {
+        height: 130px;
+    }
+}
+
+@media (max-width: 420px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav button {
+        align-self: flex-end;
+        margin-top: -48px;
+    }
+
+    nav ul {
+        max-width: calc(100% - 50px);
+    }
+
+    .homeMosaic img,
+    .membersMosaic img {
+        width: calc(50% - 12px);
+        height: auto;
+        max-width: none;
+        max-height: none;
+    }
+
+    .galleryproj img {
+        width: 100%;
+        height: auto;
+        max-width: 250px;
+        max-height: 150px;
+    }
+
+    .gallerycol {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 180px);
+    }
+
+    .gallerycol img:nth-child(n) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .member-project {
+        flex-direction: column;
+    }
+
+    .member-project > .member-profile-link {
+        flex-basis: auto;
+    }
+
+    .stack {
+        width: 100%;
+    }
+
+    .stack img {
+        height: 120px;
+    }
+}
