@@ -1,0 +1,11 @@
+{
+  "projectsPerMember": 2,
+  "recentCount": 4,
+  "collaborative": { "org": "", "repos": [], "count": 4 },
+  "members": [
+    { "name": "Richard Spinola", "github": "RichardSpinola" },
+    { "name": "Cristhofer Guarda", "github": "CristhoferGuarda" },
+    { "name": "Breno", "github": "brenofsb" },
+    { "name": "Member 4", "github": "placeholder-member-4", "photo": "img/members/placeholder.svg" }
+  ]
+}
