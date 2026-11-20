@@ -22,6 +22,18 @@ main {
     flex: 1;
 }
 
+main img {
+    transition: transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    main img:hover {
+        position: relative;
+        z-index: 1;
+        transform: scale(1.08);
+    }
+}
+
 /* Header and navigation */
 header {
     background-color: #7C6CE0;
@@ -93,6 +105,36 @@ nav button {
 nav button i {
     color: #ffffff;
     font-size: 20px;
+}
+
+.nav-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.translate-widget {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    min-width: 190px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #42397e;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+    text-align: left;
+}
+
+.translate-widget[hidden] {
+    display: none;
+}
+
+.translate-error {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
 }
 
 /* Home and members sections */
@@ -396,7 +438,7 @@ footer {
         flex-direction: column;
     }
 
-    nav button {
+    .nav-controls {
         align-self: flex-end;
         margin-top: -48px;
     }

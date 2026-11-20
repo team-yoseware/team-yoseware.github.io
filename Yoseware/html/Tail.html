@@ -23,14 +23,20 @@
                 <li><a href="#collab">Collaborative</a></li>
                 <li><a href="#contacts">Contacts</a></li>
             </ul>
-            <button><i class="fa-solid fa-moon"></i></button>
+            <div class="nav-controls">
+                <button type="button" aria-label="Change color theme" title="Change color theme"><i class="fa-solid fa-moon"></i></button>
+                <button type="button" class="translate-toggle" aria-label="Translate site" title="Translate site" aria-expanded="false" aria-controls="google_translate_element">
+                    <i class="fa-solid fa-language"></i>
+                </button>
+                <div id="google_translate_element" class="translate-widget" hidden></div>
+            </div>
         </nav>
     </header>
     <main>
         <section id="home" class="home">
             <h2>HOME</h2>
             <div class="paragraphy">
-            <p>Team Yoseware is an independent software collective founded by Brazilian <a href="https://www.google.com/search?q=Software+Engineering&biw=1707&bih=959&sca_esv=b6571defb87b4958&sxsrf=AKL5yDjXIHPyHYMwyGFvO2R8tfQLbVzCSw%3A1794976554217&ei=Kiv9aoXrDM6Q1sQPtszrkAw&uact=5&oq=Software+Engineering&gs_lp=Egxnd3Mtd2l6LXNlcnAiFFNvZnR3YXJlIEVuZ2luZWVyaW5nMgQQIxgnMgUQABiABDIFEAAYgAQyBRAAGIAEMgoQABiABBiKBRhDMgUQLhiABDIFEAAYgAQyCxAuGIAEGMcBGNEDMgUQABiABDIFEAAYgARIv7ADUMn5AliXrQNwBXgAkAEAmAGIAaAB3xSqAQQwLjIxuAEDyAEA-AEBmAIaoAKsFsICDRAAGIAEGIoFGEMYsAPCAhAQABiABBiKBRhDGLQHGLADwgIIEAAYgAQYsAPCAgkQABgHGB4YsAPCAgcQABgeGLADwgIKECMYyQIY8AUYJ8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAg4QABiABBiKBRiNBhixA8ICChAjGPAFGMkCGCfCAg0QABiABBiKBRhDGLEDwgIIEAAYgAQYsQPCAg0QABiABBgUGIcCGLEDwgIOEC4YgAQYsQMYxwEY0QPCAgcQIxixAhgnwgIQEC4YgAQYigUYQxjHARjRA8ICDBAAGIAEGAoYCxixA8ICBxAAGIAEGArCAgkQABiABBgKGAvCAg4QLhiABBjHARivARiOBcICCBAAGIAEGLQHmAMAiAYBkAYKkgcENS4yMaAH8bwBsgcEMC4yMbgH-hXCBwYyLTI1LjHIB48BgAgB&sclient=gws-wiz-serp">Software Engineering</a> and <a href="https://www.google.com/search?q=System+Analysis+and+Development&biw=1707&bih=959&sca_esv=b6571defb87b4958&sxsrf=AKL5yDjhGmktjkU2mH8_MWSuyHT_OsNpXg%3A1794976615312&ei=Zyv9apvNEvzZ1sQPhZOm0Ag&uact=5&oq=System+Analysis+and+Development&gs_lp=Egxnd3Mtd2l6LXNlcnAiH1N5c3RlbSBBbmFseXNpcyBhbmQgRGV2ZWxvcG1lbnQyBRAAGIAEMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeSPJpUABYv2BwAngBkAEAmAGJAaAB5CCqAQQwLjMzuAEDyAEA-AEBmAIjoAL8IsICBBAjGCfCAgoQIxjwBRjJAhgnwgIKEAAYgAQYigUYQ8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAg4QLhiABBixAxjHARjRA8ICCBAuGIAEGLEDwgINEAAYgAQYigUYQxixA8ICCBAAGIAEGLEDwgIQEAAYgAQYigUYQxixAxiDAcICCxAAGIAEGLEDGLQHwgIIEAAYgAQYtAfCAgQQABgDwgIJEAAYgAQYChgLwgIIEAAYgAQYywHCAgsQABiABBjLARi0B8ICBRAAGO8FwgIHEAAYgAQYDcICBhAAGB4YDcICCBAAGAUYHhgNmAMAkgcEMi4zM6AHz4ECsgcEMC4zM7gH8CLCBwYyLTI5LjbIB78BgAgB&sclient=gws-wiz-serp">Systems Analysis students</a>.</p>
+            <p>Team Yoseware is an independent software collective founded by Brazilian <a href="https://www.google.com/search?q=Software+Engineering&biw=1707&bih=959&sca_esv=b6571defb87b4958&sxsrf=AKL5yDjXIHPyHYMwyGFvO2R8tfQLbVzCSw%3A1794976554217&ei=Kiv9aoXrDM6Q1sQPtszrkAw&uact=5&oq=Software+Engineering&gs_lp=Egxnd3Mtd2l6LXNlcnAiFFNvZnR3YXJlIEVuZ2luZWVyaW5nMgQQIxgnMgUQABiABDIFEAAYgAQyBRAAGIAEMgoQABiABBiKBRhDMgUQLhiABDIFEAAYgAQyCxAuGIAEGMcBGNEDMgUQABiABDIFEAAYgARIv7ADUMn5AliXrQNwBXgAkAEAmAGIAaAB3xSqAQQwLjIxuAEDyAEA-AEBmAIaoAKsFsICDRAAGIAEGIoFGEMYsAPCAhAQABiABBiKBRhDGLQHGLADwgIIEAAYgAQYsAPCAgkQABgHGB4YsAPCAgcQABgeGLADwgIKECMYyQIY8AUYJ8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAg4QABiABBiKBRiNBhixA8ICChAjGPAFGMkCGCfCAg0QABiABBiKBRhDGLEDwgIIEAAYgAQYsQPCAg0QABiABBgUGIcCGLEDwgIOEC4YgAQYsQMYxwEY0QPCAgcQIxixAhgnwgIQEC4YgAQYigUYQxjHARjRA8ICDBAAGIAEGAoYCxixA8ICBxAAGIAEGArCAgkQABiABBgKGAvCAg4QLhiABBjHARivARiOBcICCBAAGIAEGLQHmAMAiAYBkAYKkgcENS4yMaAH8bwBsgcEMC4yMbgH-hXCBwYyLTI1LjHIB48BgAgB&sclient=gws-wiz-serp">Software Engineering</a> and <a href="https://www.google.com/search?q=System+Analysis+and+Development&biw=1707&bih=959&sca_esv=b6571defb87b4958&sxsrf=AKL5yDjhGmktjkU2mH8_MWSuyHT_OsNpXg%3A1794976615312&ei=Zyv9apvNEvzZ1sQPhZOm0Ag&uact=5&oq=System+Analysis+and+Development&gs_lp=Egxnd3Mtd2l6LXNlcnAiH1N5c3RlbSBBbmFseXNpcyBhbmQgRGV2ZWxvcG1lbnQyBRAAGIAEMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeSPJpUABYv2BwAngBkAEAmAGJAaAB5CCqAQQwLjMzuAEDyAEA-AEBmAIjoAL8IsICBBAjGCfCAgoQIxjwBRjJAhgnwgIKEAAYgAQYigUYQ8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAg4QLhiABBixAxjHARjRA8ICCBAuGIAEGLEDwgINEAAYgAQYigUYQxixA8ICCBAAGIAEGLEDwgIQEAAYgAQYigUYQxixAxiDAcICCxAAGIAEGLEDGLQHwgIIEAAYgAQYtAfCAgQQABgDwgIJEAAYgAQYChgLwgIIEAAYgAQYywHCAgsQABiABBjLARi0B8ICBRAAGO8FwgIHEAAYgAQYDcICBhAAGB4YDcICCBAAGAUYHhgNmAMAkgcEMi4zM6AHz4ECsgcEMC4zM7gH8CLCBwYyLTI5LjbIB78BgAgB&sclient=gws-wiz-serp">Systems Analysis and Development</a> students.</p>
             <p>Our name comes from the Japanese word Yose (union) and Yosegi, a traditional technique where distinct pieces come together without losing their own identity to form a single composition. In practice, our collective works the same way: it connects our personal portfolios and independent applications in one place, while also bringing us together to build collaborative projects, improve user experiences, and grow in the tech industry.</p>
             </div>
             <div class="homeMosaic">
@@ -64,6 +70,7 @@
     <footer>
         &copy;2026 - by Team Yoseware, All rights reserved.
     </footer>
+    <script src="../js/translate.js"></script>
     <script src="../js/members.js"></script>
 </body>
 </html>
