@@ -130,6 +130,22 @@
           blocks[i].stack.replaceChildren(...repos.map(repo => repoLink(repo, className)));
           blocks[i].block.style.display = '';
           links[i].href = `#member-project-${i + 1}`;
+          links[i].addEventListener('mouseenter', () => {
+            recents?.querySelectorAll(`a.${className}`).forEach(project => project.classList.add('recent-hover'));
+          });
+          links[i].addEventListener('mouseleave', () => {
+            recents?.querySelectorAll(`a.${className}`).forEach(project => project.classList.remove('recent-hover'));
+          });
+          links[i].addEventListener('focus', () => {
+            recents?.querySelectorAll(`a.${className}`).forEach(project => project.classList.add('recent-hover'));
+          });
+          links[i].addEventListener('blur', () => {
+            recents?.querySelectorAll(`a.${className}`).forEach(project => project.classList.remove('recent-hover'));
+          });
+          links[i].addEventListener('click', () => {
+            blocks[i].block.classList.add('member-highlight');
+            window.setTimeout(() => blocks[i].block.classList.remove('member-highlight'), 2200);
+          });
         }
         return repos;
       } catch {

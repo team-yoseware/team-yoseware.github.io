@@ -173,7 +173,10 @@ nav button:focus-visible {
 .gallerycol img { border-radius: 5px; object-fit: cover; }
 .gallerycol a:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .gallerycol a:nth-child(2), .galleryproj a { border-radius: 5px; }
-.galleryproj { gap: 20px; }
+.galleryproj {
+    gap: 32px;
+    padding: 24px 16px 28px;
+}
 .galleryproj a {
     display: inline-flex;
     border: 2.5px solid var(--member-accent);
@@ -190,8 +193,20 @@ nav button:focus-visible {
 .galleryproj a:hover, .galleryproj a:focus-visible {
     position: relative;
     z-index: 2;
-    transform: scale(1.07);
+    transform: scale(1.025);
 }
+.galleryproj a.member-purple.recent-hover,
+.galleryproj a.member-pink.recent-hover,
+.galleryproj a.member-green.recent-hover,
+.galleryproj a.member-yellow.recent-hover {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.025);
+}
+.galleryproj a.member-purple.recent-hover { box-shadow: 0 0 18px rgb(124 108 224 / 72%), 0 0 38px rgb(124 108 224 / 48%); }
+.galleryproj a.member-pink.recent-hover { box-shadow: 0 0 18px rgb(239 106 138 / 72%), 0 0 38px rgb(239 106 138 / 48%); }
+.galleryproj a.member-green.recent-hover { box-shadow: 0 0 18px rgb(78 195 165 / 72%), 0 0 38px rgb(78 195 165 / 48%); }
+.galleryproj a.member-yellow.recent-hover { box-shadow: 0 0 18px rgb(229 168 75 / 72%), 0 0 38px rgb(229 168 75 / 48%); }
 
 /* Member project cards */
 .idmember { padding: 20px 0 30px; }
@@ -215,10 +230,41 @@ nav button:focus-visible {
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--member-accent) 70%, transparent);
     border-radius: 10px;
-    background: linear-gradient(135deg, #211f32, #1a1d23 58%, #171a20);
+    background:
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--member-accent) 18%, #211f32),
+            color-mix(in srgb, var(--member-accent) 11%, #1a1d23) 58%,
+            color-mix(in srgb, var(--member-accent) 6%, #171a20)
+        );
     box-shadow: 0 14px 32px rgb(0 0 0 / 20%);
 }
 .member-project:nth-child(even) { flex-direction: row-reverse; }
+.member-project.member-highlight {
+    background:
+        radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--member-accent) 24%, transparent), transparent 34%),
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--member-accent) 18%, #211f32),
+            color-mix(in srgb, var(--member-accent) 11%, #1a1d23) 58%,
+            color-mix(in srgb, var(--member-accent) 6%, #171a20)
+        );
+    animation: member-card-highlight 2200ms ease-out;
+}
+@keyframes member-card-highlight {
+    0% {
+        box-shadow: 0 14px 32px rgb(0 0 0 / 20%);
+        transform: scale(1);
+    }
+    35% {
+        box-shadow: 0 0 28px color-mix(in srgb, var(--member-accent) 42%, transparent);
+        transform: scale(1.012);
+    }
+    100% {
+        box-shadow: 0 14px 32px rgb(0 0 0 / 20%);
+        transform: scale(1);
+    }
+}
 .member-profile-link {
     display: inline-flex;
     flex: 0 0 146px;
@@ -311,6 +357,7 @@ footer {
     nav ul { flex-wrap: wrap; gap: 8px 16px; }
     .paragraphy { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
     .homeMosaic, .membersMosaic, .gallerycol, .galleryproj { gap: 12px; }
+    .galleryproj { gap: 20px; padding: 18px 8px 24px; }
     .galleryproj img { width: calc(50% - 12px); height: 140px; }
     .gallerycol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 220px 150px 150px; width: 94%; }
     .gallerycol a:nth-child(1) { grid-column: 1 / -1; grid-row: 1; }
@@ -333,6 +380,7 @@ footer {
         height: auto;
         aspect-ratio: 1;
     }
+    .galleryproj { gap: 18px; }
     .galleryproj a { width: 100%; max-width: 250px; }
     .galleryproj img { width: 100%; height: auto; max-height: 150px; }
     .gallerycol { grid-template-columns: 1fr; grid-template-rows: repeat(4, 180px); }
