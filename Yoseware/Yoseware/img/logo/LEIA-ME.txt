@@ -1,0 +1,1 @@
+Espaço da logo: salve aqui o arquivo com o nome logo.svg. Ele aparece sozinho no cabeçalho.
