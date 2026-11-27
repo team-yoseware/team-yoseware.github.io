@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoseware · Workshop</title>
+    <meta name="description" content="Yoseware workshop, developer logs, and indie webring.">
+    <link rel="icon" href="assets/img/logo/logo.svg" type="image/svg+xml">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('yose:theme');
+                document.documentElement.dataset.theme = ['light', 'dark', 'yoseware'].indexOf(t) > -1 ? t : 'dark';
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="workshop" data-style="zine" data-i18n-title="title.workshop">
+    <a class="skip" href="#main" data-i18n="ui.skip"></a>
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Yoseware">
+            <span class="brand-fox" data-sprite="head"></span>
+            <span class="brand-name">Yoseware</span>
+            <span class="brand-jp" lang="ja" aria-hidden="true">寄せ木</span>
+        </a>
+        <nav class="site-nav" id="siteNav" data-i18n-attr="aria-label:ui.nav">
+            <ul>
+                <li><a href="index.html" data-i18n="nav.home"></a></li>
+                <li><a href="members.html" data-i18n="nav.members"></a></li>
+                <li><a href="workshop.html" aria-current="page" data-i18n="nav.workshop"></a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <div class="themes" role="group" data-i18n-attr="aria-label:ui.theme">
+                <button type="button" class="dot dot-light" data-theme-btn="light" aria-pressed="false" data-i18n-attr="title:theme.light;aria-label:theme.light"></button>
+                <button type="button" class="dot dot-dark" data-theme-btn="dark" aria-pressed="false" data-i18n-attr="title:theme.dark;aria-label:theme.dark"></button>
+                <button type="button" class="dot dot-yoseware" data-theme-btn="yoseware" aria-pressed="false" data-i18n-attr="title:theme.yoseware;aria-label:theme.yoseware"></button>
+            </div>
+            <div class="lang" role="group" data-i18n-attr="aria-label:ui.lang">
+                <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+                <button type="button" data-lang-btn="pt" aria-pressed="false" lang="pt">PT</button>
+            </div>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav" data-i18n-attr="aria-label:ui.menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="zine-hero" aria-labelledby="workTitle">
+            <svg class="zine-bg" data-yosegi data-r="22" aria-hidden="true"></svg>
+            <div class="band-inner zine-hero-inner">
+                <p class="page-kicker" lang="ja">工房 · workshop &amp; zine</p>
+                <h1 id="workTitle" data-i18n="workshop.title"></h1>
+                <p class="panel-note" data-i18n="workshop.sub"></p>
+                <nav class="page-jumps" aria-label="Page sections">
+                    <a href="#workshop" data-i18n="nav.workshop"></a>
+                    <a href="#webring" data-i18n="nav.webring"></a>
+                    <a href="#devlog" data-i18n="nav.devlog"></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- CREATIONS -->
+        <section class="band" id="workshop" data-section="workshop" aria-label="Creations">
+            <div class="band-inner">
+                <div class="filter-bar" id="workFilters" role="group" data-i18n-attr="aria-label:workshop.filterLabel">
+                    <button type="button" class="filter-btn" data-cat="all" aria-pressed="true" data-i18n="cat.all"></button>
+                    <button type="button" class="filter-btn" data-cat="software" aria-pressed="false" data-i18n="cat.software"></button>
+                    <button type="button" class="filter-btn" data-cat="web" aria-pressed="false" data-i18n="cat.web"></button>
+                    <button type="button" class="filter-btn" data-cat="art" aria-pressed="false" data-i18n="cat.art"></button>
+                    <button type="button" class="filter-btn" data-cat="experiments" aria-pressed="false" data-i18n="cat.experiments"></button>
+                </div>
+                <div class="works-grid" id="worksGrid"></div>
+            </div>
+        </section>
+
+        <!-- WEBRING + LOGS -->
+        <section class="band band-catalogue" aria-label="Webring & developer logs">
+            <div class="band-inner bottom-split">
+                <div class="webring-panel" id="webring" data-section="webring">
+                    <div class="panel-header-row">
+                        <div>
+                            <h2 data-i18n="webring.title"></h2>
+                            <p class="panel-sub" data-i18n="webring.sub"></p>
+                        </div>
+                    </div>
+
+                    <div class="ring-spotlight" id="webringControls">
+                        <div class="ring-member" id="ringMember">
+                            <span class="ring-avatar" id="ringAvatar"></span>
+                            <div class="ring-info">
+                                <span class="ring-index" id="ringIndex">01 / 03</span>
+                                <a class="ring-current" data-ring="current" href="members.html" target="_blank" rel="noopener">Yoseware</a>
+                                <p class="ring-meta" id="ringMeta"></p>
+                            </div>
+                            <a class="soft-btn ring-visit" id="ringVisit" href="members.html" target="_blank" rel="noopener" data-i18n="webring.visit"></a>
+                        </div>
+                        <div class="ring-btns">
+                            <button type="button" class="soft-btn" data-ring="prev" data-i18n-attr="aria-label:webring.prev">&larr; prev</button>
+                            <button type="button" class="soft-btn soft-fill" data-ring="random" data-i18n="webring.random"></button>
+                            <button type="button" class="soft-btn" data-ring="next" data-i18n-attr="aria-label:webring.next">next &rarr;</button>
+                        </div>
+                        <textarea id="hotlinkCode" hidden readonly></textarea>
+                    </div>
+
+                    <div class="ring-badges-box">
+                        <div class="badges-head">
+                            <span data-i18n="webring.badges"></span>
+                            <button type="button" class="soft-btn" id="copyHotlink" data-i18n="webring.copy"></button>
+                        </div>
+                        <div class="badges-row">
+                            <img id="teamBadgeImg" width="88" height="31" alt="Yoseware 88x31">
+                            <div class="badge-wall" id="webringWall"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="logs-panel" id="devlog" data-section="devlog">
+                    <div class="panel-header-row">
+                        <div>
+                            <h2 data-i18n="devlog.title"></h2>
+                            <p class="panel-sub" data-i18n="devlog.sub"></p>
+                        </div>
+                        <span class="logs-count" id="logsCount">03</span>
+                    </div>
+
+                    <article class="log-sheet" id="devlogReader" aria-live="polite">
+                        <div class="log-sheet-bar">
+                            <span id="readerDate"></span>
+                            <span class="log-tag" id="readerTag">log</span>
+                        </div>
+                        <div class="log-sheet-body">
+                            <h3 id="readerTitle" tabindex="-1"></h3>
+                            <p id="readerBody"></p>
+                        </div>
+                    </article>
+
+                    <div class="log-archive">
+                        <p class="archive-label" data-i18n="devlog.archive"></p>
+                        <ul class="devlog-list" id="devlogList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="yosegi-strip" aria-hidden="true"><svg data-strip></svg></div>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <button type="button" class="footer-fox" id="foxBtn" data-i18n-attr="aria-label:fox.aria"><span data-sprite="fox"></span></button>
+                <span>Yoseware © 2026</span>
+            </div>
+            <nav class="footer-nav" data-i18n-attr="aria-label:ui.footerNav">
+                <a href="index.html" data-i18n="nav.home"></a>
+                <a href="members.html" data-i18n="nav.members"></a>
+                <a href="workshop.html" data-i18n="nav.workshop"></a>
+            </nav>
+            <ul class="footer-social" data-i18n-attr="aria-label:contacts.title">
+                <li><a class="social" data-contact="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a></li>
+                <li><a class="social" data-contact="github"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+                <li><a class="social" data-contact="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></a></li>
+                <li><a class="social" data-contact="linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5v6M8 7.6v.01M12 16.5v-6m0 3c0-1.7 1-2.8 2.5-2.8S17 11.8 17 13.5v3"/></svg></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <noscript><p class="notice">This site needs JavaScript. / Este site precisa de JavaScript.</p></noscript>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/sprites.js"></script>
+    <script src="assets/js/members.js"></script>
+    <script src="assets/js/webring.js"></script>
+    <script src="assets/js/ui.js"></script>
+</body>
+</html>

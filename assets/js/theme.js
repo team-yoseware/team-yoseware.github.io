@@ -1,12 +1,10 @@
 /*
- * Team Yoseware - temas: light, dark e yoseware (paleta da equipe).
- * O tema inicial é aplicado por um script curto no <head> de cada página (evita "piscar").
- * Elaborado com auxílio de inteligência artificial (Claude, da Anthropic).
+ * Team Yoseware — gerenciamento dos temas: light, dark e yoseware.
  */
 (() => {
   const KEY = 'yose:theme';
   const THEMES = ['light', 'dark', 'yoseware'];
-  const BAR = { light: '#f5f6fa', dark: '#0a0b10', yoseware: '#0f0b22' };
+  const BAR = { light: '#ece8de', dark: '#0a0b0d', yoseware: '#100e18' };
   const root = document.documentElement;
 
   function current() {

@@ -1,0 +1,38 @@
+[
+  {
+    "date": "27.11.2026",
+    "id": "portal-webring",
+    "title": {
+      "pt": "novo portal indie web + webring da equipe",
+      "en": "new indie-web portal + team webring"
+    },
+    "body": {
+      "pt": "Reestruturamos o site do coletivo misturando o conceito de marchetaria Yosegi com a estética de sites pessoais japoneses e webrings: diorama em pixel art na entrada, catálogo de projetos, botões 88x31 e calendário de atividade.",
+      "en": "Rebuilt the collective site blending Japanese Yosegi marquetry with personal indie-web portals and webrings: pixel-art landing diorama, project catalogue, 88x31 badges, and activity calendar."
+    }
+  },
+  {
+    "date": "26.11.2026",
+    "id": "themes-and-i18n",
+    "title": {
+      "pt": "sistema de 3 temas e tradução nativa EN/PT",
+      "en": "3-theme system and native EN/PT switcher"
+    },
+    "body": {
+      "pt": "Adicionamos alternância instantânea entre os temas Light, Dark e Yoseware, além de tradução nativa sem depender do widget do Google Translate.",
+      "en": "Added instant switching between Light, Dark, and Yoseware themes, plus native EN/PT localization without relying on Google Translate."
+    }
+  },
+  {
+    "date": "19.11.2026",
+    "id": "github-sync",
+    "title": {
+      "pt": "sincronização automática com a API do GitHub",
+      "en": "automatic GitHub API repository sync"
+    },
+    "body": {
+      "pt": "Os projetos e avatares dos membros agora são carregados direto de data/members.json com cache local de 1 hora e suporte a integrantes sem conta no GitHub.",
+      "en": "Member repositories and avatars now load directly from data/members.json with 1-hour local caching and graceful support for members without GitHub."
+    }
+  }
+]

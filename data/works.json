@@ -1,0 +1,66 @@
+[
+  {
+    "id": "yoseware-portal",
+    "category": "web",
+    "author": "Team Yoseware",
+    "color": "member-purple",
+    "year": "2026",
+    "title": {
+      "pt": "Portal Yoseware & Webring",
+      "en": "Yoseware Portal & Webring"
+    },
+    "summary": {
+      "pt": "Site oficial do coletivo misturando marchetaria Yosegi, pixel art, 3 temas e sincronização com GitHub.",
+      "en": "Official collective site blending Yosegi marquetry, pixel art, 3 themes, and GitHub sync."
+    },
+    "url": "index.html"
+  },
+  {
+    "id": "yosegi-patterns",
+    "category": "art",
+    "author": "Team Yoseware",
+    "color": "member-yellow",
+    "year": "2026",
+    "title": {
+      "pt": "Amostrador de Padrões Yosegi",
+      "en": "Yosegi Pattern Sampler"
+    },
+    "summary": {
+      "pt": "Seis padrões geométricos tradicionais japoneses (asanoha, kikko, ichimatsu, uroko, yabane, kazaguruma) desenhados em SVG.",
+      "en": "Six traditional Japanese geometric patterns (asanoha, kikko, ichimatsu, uroko, yabane, kazaguruma) rendered in SVG."
+    },
+    "url": "#about"
+  },
+  {
+    "id": "webring-script",
+    "category": "experiments",
+    "author": "Team Yoseware",
+    "color": "member-green",
+    "year": "2026",
+    "title": {
+      "pt": "Widget Webring Embutível",
+      "en": "Embeddable Webring Widget"
+    },
+    "summary": {
+      "pt": "Script leve em JS puro para cada integrante conectar o próprio portfólio ao anel da Yoseware.",
+      "en": "Lightweight vanilla JS widget for members to connect their personal sites to the Yoseware ring."
+    },
+    "url": "assets/js/webring-embed.js"
+  },
+  {
+    "id": "github-catalogue",
+    "category": "software",
+    "author": "Team Yoseware",
+    "color": "member-blue",
+    "year": "2026",
+    "title": {
+      "pt": "Catálogo Dinâmico de Repositórios",
+      "en": "Dynamic Repository Catalogue"
+    },
+    "summary": {
+      "pt": "Agregador estático com cache local de 1h, filtros por topic e fallback visual para a API do GitHub.",
+      "en": "Static aggregator with 1-hour local cache, topic filtering, and visual fallbacks for the GitHub API."
+    },
+    "url": "members.html"
+  }
+]

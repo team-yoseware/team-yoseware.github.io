@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "about": true,
+    "catalogue": true,
+    "workshop": true,
+    "now": false,
+    "webring": true,
+    "devlog": true
+  },
+  "projectsPerMember": 2,
+  "recentCount": 6,
+  "collaborative": {
+    "org": "",
+    "repos": [],
+    "count": 4
+  },
+  "contacts": {
+    "instagram": "",
+    "github": "",
+    "email": "",
+    "linkedin": ""
+  },
+  "webring": {
+    "siteUrl": "https://team-yoseware.github.io/",
+    "neighbors": []
+  },
+  "members": [
+    {
+      "name": "Richard Spinola",
+      "github": "RichardSpinola",
+      "site": "https://github.com/RichardSpinola",
+      "role": "",
+      "bio": "",
+      "interests": [],
+      "now": ""
+    },
+    {
+      "name": "Cristhofer Guarda",
+      "github": "CristhoferGuarda",
+      "site": "https://github.com/CristhoferGuarda",
+      "role": "",
+      "bio": "",
+      "interests": [],
+      "now": ""
+    },
+    {
+      "name": "Breno",
+      "github": "brenofsb",
+      "site": "https://github.com/brenofsb",
+      "role": "",
+      "bio": "",
+      "interests": [],
+      "now": ""
+    },
+    {
+      "name": "Member 4",
+      "github": "",
+      "site": "",
+      "photo": "assets/img/members/placeholder.svg",
+      "role": "",
+      "bio": "",
+      "interests": [],
+      "now": ""
+    }
+  ]
+}
