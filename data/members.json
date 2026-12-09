@@ -10,14 +10,14 @@
   "projectsPerMember": 2,
   "recentCount": 6,
   "collaborative": {
-    "org": "",
+    "org": "team-yoseware",
     "repos": [],
     "count": 4
   },
   "contacts": {
     "instagram": "",
-    "github": "",
-    "email": "",
+    "github": "https://github.com/team-yoseware",
+    "email": "teamyoseware@proton.me",
     "linkedin": ""
   },
   "webring": {
@@ -44,7 +44,7 @@
       "now": ""
     },
     {
-      "name": "Breno",
+      "name": "Breno Borges",
       "github": "brenofsb",
       "site": "https://github.com/brenofsb",
       "role": "",
@@ -53,10 +53,9 @@
       "now": ""
     },
     {
-      "name": "Member 4",
-      "github": "",
-      "site": "",
-      "photo": "assets/img/members/placeholder.svg",
+      "name": "Gustavo Sodré",
+      "github": "q-joo",
+      "site": "https://github.com/q-joo",
       "role": "",
       "bio": "",
       "interests": [],
